@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan HTML/CSS/Javascript</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="header">
+        <h1 class="header-title">Template Admin</h1>
+        <div class="user-info">
+            <span>Selamat datang, Rahimah </span>
+            <a href="#" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <nav>
+                <h2 class="sidebar-title">Menu Utama</h2>
+                <ul>
+                    <li><a href="#" class="menu-item">Dashboard</a></li>
+                    <li><a href="#" class="menu-item">Users</a></li>
+                    <li><a href="#" class="menu-item">Products</a></li>
+                    <li><a href="#" class="menu-item">Reports</a></li>
+                    <li><a href="#" class="menu-item">Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-wrapper">
+                <h2 class="content-title">Dashboard</h2>
+                <p>Selamat datang di Dashboard Rahimah</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card card-blue">
+                        <h3>Total Users</h3>
+                        <p>10</p>
+                    </div>
+                    <div class="stat-card card-green">
+                        <h3>Total Products</h3>
+                        <p>567</p>
+                    </div>
+                    <div class="stat-card card-yellow">
+                        <h3>Sales Today</h3>
+                        <p>34</p>
+                    </div>
+                </div>
+
+                <br />
+                <hr />
+
+                <p id="paragrafTarget">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse
+                    repudiandae dignissimos exercitationem quaerat enim qui provident
+                    laborum, consequuntur sed voluptate illo beatae, molestiae cumque,
+                    amet quod consequatur id nostrum ducimus!
+                </p>
+                
+                <!-- tombol ubah teks -->
+                <button id="tombolUbah" class="logout-btn">Ubah Teks</button>
+                <br />
+                <hr />
+
+                <div class="galeri-container">
+                    <h2>Galeri Pemandangan</h2>
+                    <img
+                        id="gambarBesar"
+                        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=500"
+                        alt="Gambar pemandangan danau yang luas"
+                    />
+                    <div class="thumbnails">
+                        <img
+                            class="thumbnail"
+                            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=100"
+                            alt="Gambar pemandangan danau yang luas"
+                        />
+                        <img
+                            class="thumbnail"
+                            src="https://images.unsplash.com/photo-1511884642898-4c92249e20b6?w=100"
+                            alt="Gambar pemandangan hutan berkabut dari atas"
+                        />
+                        <img
+                            class="thumbnail"
+                            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=100"
+                            alt="Gambar pemandangan gunung dengan danau biru"
+                        />
+                        <img
+                            class="thumbnail"
+                            src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=100"
+                            alt="Gambar air terjun yang deras di antara bebatuan"
+                        />
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>Copyright &copy; 2025 | Rahimah</p>
+    </footer>
+
+    <script>
+        // === Fungsi Tombol Ubah Teks ===
+        const tombolUbah = document.getElementById("tombolUbah");
+        const paragrafTarget = document.getElementById("paragrafTarget");
+
+        tombolUbah.addEventListener("click", function () {
+            let teksBaru = prompt("Masukkan teks baru untuk paragraf:");
+            if (teksBaru && teksBaru.trim() !== "") {
+                paragrafTarget.innerHTML = teksBaru;
+                paragrafTarget.style.color = "blue";
+                paragrafTarget.style.fontSize = "20px";
+                paragrafTarget.style.backgroundColor = "#e0e0e0";
+                paragrafTarget.style.padding = "10px";
+            } else {
+                alert("Teks tidak boleh kosong!");
+            }
+        });
+
+        // === Fungsi Galeri Gambar ===
+        const gambarBesar = document.getElementById("gambarBesar");
+        const thumbnails = document.querySelectorAll(".thumbnail");
+
+        thumbnails.forEach(function (thumb) {
+            thumb.addEventListener("click", function () {
+                const sumberGambarKecil = thumb.src;
+                gambarBesar.src = sumberGambarKecil.replace("w=100", "w=500");
+                gambarBesar.alt = thumb.alt;
+            });
+        });
+    </script>
+</body>
+</html>
